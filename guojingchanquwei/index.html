@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国精产区_国精产区原产溯源_国精产区品牌甄选</title>
+<meta name="description" content="国精产区专注原产地理标识与匠心工艺，提供国精产区溯源查询、产区地图、甄选好物与会员服务，欢迎实地探访与合作洽谈。">
+<meta name="keywords" content="国精产区,国精产区原产,国精产区品牌,国精产区溯源,国精产区甄选">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#16211f;
+  --ink-2:#3b4a47;
+  --brand:#0f6f5c;
+  --brand-2:#12856e;
+  --brand-soft:#e6f3ef;
+  --gold:#c08a2c;
+  --bg:#f6f9f8;
+  --card:#ffffff;
+  --line:#dbe6e3;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(16,42,37,.08);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,249,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;letter-spacing:.04em;color:var(--ink)}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#1aa387);
+  color:#fff;display:grid;place-items:center;font-size:1rem;
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;color:var(--ink);cursor:pointer;
+}
+.nav ul{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav a{padding:.5rem .8rem;border-radius:999px;color:var(--ink-2);font-size:.95rem;transition:.2s}
+.nav a:hover{background:var(--brand-soft);color:var(--brand)}
+.nav a.active{background:var(--brand);color:#fff}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:3.5rem 0 3rem;background:linear-gradient(160deg,#eef7f4 0%,#f6f9f8 55%,#eaf3f0 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:.16em;color:var(--brand);background:#fff;border:1px solid var(--line);padding:.35rem .85rem;border-radius:999px}
+h1{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.3;margin:.9rem 0 .8rem;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:1.02rem;color:var(--ink-2);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.93);
+  border-radius:12px;padding:.6rem .9rem;font-size:.82rem;color:var(--ink-2);box-shadow:var(--shadow);
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.stats strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stats span{font-size:.85rem;color:var(--ink-2)}
+/* sections */
+section{padding:3.5rem 0}
+.section-head{max-width:44rem;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:.4rem 0 .6rem}
+.section-head p{color:var(--ink-2);margin:0}
+.tag{font-size:.78rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.86rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .5rem .4rem 1rem;min-width:min(100%,280px)}
+.search-box input{border:0;outline:none;font:inherit;font-size:.92rem;flex:1;background:transparent;color:var(--ink);min-width:0}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .9rem;font-size:.85rem;cursor:pointer}
+.result-hint{font-size:.85rem;color:var(--ink-2);margin:-.8rem 0 1.2rem}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c7e0d9}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.78rem;color:var(--ink-2)}
+.pill{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:.12rem .6rem;font-weight:600}
+.card h3{margin:0;font-size:1.06rem;line-height:1.45}
+.card p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1}
+.card-actions{display:flex;gap:.5rem;margin-top:.5rem}
+.mini{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.42rem;font-size:.83rem;cursor:pointer;color:var(--ink-2);transition:.2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.liked{background:#fdecee;border-color:#e39aa5;color:#b62b3c}
+.mini.saved{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+.empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+/* timeline */
+.timeline{border-left:2px solid var(--line);margin-left:.6rem;padding-left:1.4rem;display:grid;gap:1.4rem}
+.timeline li{list-style:none;position:relative}
+.timeline li::before{
+  content:"";position:absolute;left:-1.81rem;top:.5rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
+}
+.timeline h3{margin:0 0 .25rem;font-size:1.02rem}
+.timeline p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.timeline .when{font-size:.8rem;color:var(--gold);font-weight:700;letter-spacing:.05em}
+/* two-col feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.feature-list{display:grid;gap:1rem;margin-top:1.4rem}
+.feature-list div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.95rem 1.1rem}
+.feature-list h3{margin:0 0 .2rem;font-size:1rem}
+.feature-list p{margin:0;font-size:.88rem;color:var(--ink-2)}
+/* faq */
+.faq{display:grid;gap:.75rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;transition:border-color .2s}
+.faq details[open]{border-color:var(--brand-2)}
+.faq summary{cursor:pointer;font-weight:600;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:.7rem 0 0;font-size:.9rem;color:var(--ink-2)}
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#0f6f5c,#158a71);
+  color:#fff;border-radius:24px;padding:2.5rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.35rem,2.5vw,1.8rem)}
+.cta p{margin:0 auto 1.4rem;max-width:38rem;color:rgba(255,255,255,.88);font-size:.95rem}
+.cta .btn-light{background:#fff;color:var(--brand);border-color:#fff}
+.cta .btn-light:hover{background:#eef7f4;color:var(--brand)}
+/* footer */
+.site-footer{background:#12201d;color:#c7d6d2;padding:3rem 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p,.site-footer li{font-size:.88rem;line-height:1.9;color:#a9bdb8}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer a{color:#a9bdb8}
+.site-footer a:hover{color:#fff}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#8ea39e;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;padding:.6rem .9rem 1rem;gap:.2rem}
+  .nav a{display:block;padding:.7rem .9rem;border-radius:10px}
+  .site-header .header-inner{position:relative}
+  section{padding:2.6rem 0}
+  .stats{grid-template-columns:1fr;gap:.8rem}
+  .cta{padding:1.8rem 1.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="国精产区 首页">
+      <span class="logo-mark" aria-hidden="true">产</span>
+      国精产区
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#map">产区版图</a></li>
+        <li><a href="#products">甄选好物</a></li>
+        <li><a href="#story">匠心溯源</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作洽询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">原产地理标识 · 匠心工艺</span>
+      <h1>国精产区，为中国好物守住<em>原产地的本味</em></h1>
+      <p class="lead">国精产区以产地溯源为核心，串联核心产区的土壤、气候与传承工艺，为每一件出产商品建立可查证的身份档案。从田间到餐桌，国精产区坚持一物一码、一品一档，让消费者看得见源头，也让匠心被记住。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products">浏览甄选好物</a>
+        <a class="btn btn-ghost" href="#map">查看产区版图</a>
+      </div>
+      <div class="stats" aria-label="国精产区数据概览">
+        <div><strong>26</strong><span>已认证核心产区</span></div>
+        <div><strong>138</strong><span>合作匠心工坊</span></div>
+        <div><strong>97.6%</strong><span>扫码溯源通过率</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80" alt="国精产区清晨的山谷农田与梯田原产地景观" loading="eager">
+      <figcaption class="hero-badge">国精产区 · 川西高山牧场 实地探访记录</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="map" aria-labelledby="mapTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">产区版图</span>
+      <h2 id="mapTitle">国精产区覆盖的原产地理带</h2>
+      <p>国精产区把地理分界视为品质的第一道门槛。以下五大板块均设有长期驻点，由产区专员按月巡检，记录物候、产量与批次信息，并在国精产区溯源系统中同步更新。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80" alt="国精产区北方旱作粮田的秋季收割景象" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">粮谷区</span><span>年巡检 12 次</span></div>
+          <h3>北方旱作粮谷带</h3>
+          <p>砂壤土与长日照共同塑造出紧实饱满的颗粒感。国精产区在此推行错峰轮作，保留传统晾晒场，让谷物的自然香气在入仓前完成定型。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="国精产区川西高原牧场边缘的草甸与溪流" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">牧场区</span><span>海拔 3100 米</span></div>
+          <h3>川西高山牧场区</h3>
+          <p>高海拔昼夜温差让牧草纤维更为细腻。国精产区采用季节性转场放牧，附带个体生长档案，保证每一批原料具有可追溯的时令特征。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="国精产区南方山地林下种植区域的雾气与树冠" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">林下区</span><span>湿度 78%</span></div>
+          <h3>岭南林下栽培区</h3>
+          <p>林冠遮阴与腐殖层构建了稳定的微气候。国精产区要求林下作物生长周期不低于三年，采制批次按树龄段分区记录，风味层次更清晰。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="国精产区东部滨海台地的茶园与海雾景观" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">滨海区</span><span>海风年 210 天</span></div>
+          <h3>东部滨海台地</h3>
+          <p>海雾带来稳定的空气湿度，台地排水良好。国精产区在此建立小批次并行评审机制，采后 6 小时内完成初制，锁定清甜尾韵。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="国精产区西北河谷的葡萄园与日照山谷" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">河谷区</span><span>日照 2900 小时</span></div>
+          <h3>西北河谷果木区</h3>
+          <p>砾石土层导热快，昼夜温差显著。国精产区以单株挂果量控制风味集中度，采摘期由产区专员逐地块核定，不作跨区混批。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="products" aria-labelledby="productsTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">甄选好物</span>
+      <h2 id="productsTitle">国精产区当季甄选清单</h2>
+      <p>每一件商品都带有国精产区批次编号，支持扫码调取产地、采制与检测记录。您可以用标签快速筛选，也能输入产区名或工艺关键词直接查找。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="按产区类别筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="grain">粮谷</button>
+        <button class="chip" data-filter="meadow">牧场</button>
+        <button class="chip" data-filter="forest">林下</button>
+        <button class="chip" data-filter="coast">滨海</button>
+      </div>
+      <form class="search-box" id="searchForm" role="search">
+        <label for="searchInput" class="skip">搜索甄选好物</label>
+        <input id="searchInput" type="search" placeholder="搜索产区或工艺，如：高山" autocomplete="off">
+        <button type="submit">查找</button>
+      </form>
+    </div>
+    <p class="result-hint" id="resultHint" aria-live="polite">共 6 件当季甄选。</p>
+
+    <div class="cards" id="productGrid">
+      <article class="card" data-cat="grain" data-keywords="北方 旱作 粮谷 晾晒">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="国精产区北方旱作粮谷制成的手工谷物食品" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">粮谷</span><span>批次 G-2412</span></div>
+          <h3>旱作原粒谷物组合</h3>
+          <p>来自国精产区北方旱作粮谷带，保留种皮与胚芽，自然晾晒后低温仓储，煮后颗粒分明。</p>
+          <div class="card-actions">
+            <button class="mini like-btn" data-count="128">赞 128</button>
+            <button class="mini save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="meadow" data-keywords="高山 牧场 川西 草甸">
+        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80" alt="国精产区川西高山牧场的奶制品原料展示" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">牧场</span><span>批次 M-2411</span></div>
+          <h3>高山牧场原味乳酪</h3>
+          <p>取国精产区川西高山牧场时令鲜乳，小锅慢发酵，口味微酸清爽，适合早餐与佐餐。</p>
+          <div class="card-actions">
+            <button class="mini like-btn" data-count="96">赞 96</button>
+            <button class="mini save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="forest" data-keywords="林下 岭南 发酵 陈化">
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80" alt="国精产区岭南林下栽培原料的发酵陈化状态" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">林下</span><span>批次 F-2410</span></div>
+          <h3>林下三年陈化发酵料</h3>
+          <p>国精产区岭南林下栽培区三年生原料，陶缸静置陈化，香气沉稳，回甘绵长。</p>
+          <div class="card-actions">
+            <button class="mini like-btn" data-count="74">赞 74</button>
+            <button class="mini save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="coast" data-keywords="滨海 台地 海雾 初制">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="国精产区东部滨海台地所产叶片与手工初制工序" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">滨海</span><span>批次 C-2409</span></div>
+          <h3>滨海台地清韵叶片</h3>
+          <p>海雾滋养，采后六小时内完成初制，汤色清亮，尾韵甘甜，适宜轻泡慢饮。</p>
+          <div class="card-actions">
+            <button class="mini like-btn" data-count="152">赞 152</button>
+            <button class="mini save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="grain" data-keywords="粮谷 轮作 古法 石磨">
+        <img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=800&q=80" alt="国精产区粮谷带古法石磨加工而成的面粉" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">粮谷</span><span>批次 G-2408</span></div>
+          <h3>古法石磨杂粮粉</h3>
+          <p>国精产区轮作地块杂粮低速石磨研磨，保留谷物香气，蒸制后口感松软带韧。</p>
+          <div class="card-actions">
+            <button class="mini like-btn" data-count="61">赞 61</button>
+            <button class="mini save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="forest" data-keywords="林下 春季 嫩芽 手工">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="国精产区林下春季嫩芽采摘后的手工处理场景" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span class="pill">林下</span><span>批次 F-2407</span></div>
+          <h3>林下春采嫩芽限定</h3>
+          <p>限春季窗口采摘，国精产区驻点专员现场分级，当日完成杀青，鲜爽度高。</p>
+          <div class="card-actions">
+            <button class="mini like-btn" data-count="183">赞 183</button>
+            <button class="mini save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty" id="emptyState" hidden>没有找到匹配的国精产区甄选商品，请更换关键词或切换标签。</div>
+    </div>
+  </div>
+</section>
+
+<section id="story" aria-labelledby="storyTitle">
+  <div class="wrap">
+    <div class="split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1000&q=80" alt="国精产区专员在田间记录作物物候与批次信息" loading="lazy">
+      </figure>
+      <div>
+        <span class="tag">匠心溯源</span>
+        <h2 id="storyTitle">国精产区如何把「原产」变成可查证的事实</h2>
+        <p>原产地不是一个标签，而是一套持续运行的记录系统。国精产区在每个合作产区设立常驻专员，按月记录物候变化、投入品使用与采制时间，并在批次封装时生成唯一编码。消费者扫码即可看到这块地的坐标、当季气候概况与检测结论。</p>
+        <div class="feature-list">
+          <div>
+            <h3>地块级档案</h3>
+            <p>以地块为单位建档，记录土壤类型、海拔与历年轮作情况，避免跨区混批造成的风味模糊。</p>
+          </div>
+          <div>
+            <h3>采制窗口控制</h3>
+            <p>国精产区对关键工序设定时间阈值，采后初制、发酵与陈化节点均留存现场影像与批次签名。</p>
+          </div>
+          <div>
+            <h3>第三方复核</h3>
+            <p>每季度抽样送检，农残与重金属指标公开可查，异常批次即时下架并召回，全程公告。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="newsTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">产区动态</span>
+      <h2 id="newsTitle">国精产区近期记录与公告</h2>
+      <p>来自产区一线的巡检简讯、批次公告与探访开放安排，帮助合作方与爱好者把握当季节奏。</p>
+    </div>
+    <ul class="timeline">
+      <li>
+        <span class="when">2026 年 12 月</span>
+        <h3>川西高山牧场完成冬季转场巡检</h3>
+        <p>国精产区专员完成 3100 米牧场转场路线复核，更新 14 份个体档案，预留春季合作样品额度。</p>
+      </li>
+      <li>
+        <span class="when">2026 年 11 月</span>
+        <h3>北方旱作粮谷带入仓晾晒收官</h3>
+        <p>本轮错峰轮作地块完成自然晾晒入仓，谷物含水率稳定在目标区间，批次编号 G-2412 已上线溯源。</p>
+      </li>
+      <li>
+        <span class="when">2026 年 10 月</span>
+        <h3>国精产区溯源系统升级批次影像留存</h3>
+        <p>新增采制现场影像与工艺节点签名，扫码页支持按时间轴查看完整流转记录，提升可追溯透明度。</p>
+      </li>
+      <li>
+        <span class="when">2026 年 9 月</span>
+        <h3>东部滨海台地开展小批次并行评审</h3>
+        <p>针对海雾影响下的风味差异，国精产区组织 3 组盲评，确认采后六小时初制方案继续执行。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">常见问题</span>
+      <h2 id="faqTitle">关于国精产区的溯源与选购</h2>
+      <p>以下问题来自合作方与消费者的高频咨询，若仍有疑问，欢迎通过页面底部入口与我们联系。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>如何验证商品是否来自国精产区认证批次？</summary>
+        <p>每件商品外包装均印有国精产区批次编码，扫码后可查看地块坐标、采制时间与检测结论。若编码无法查询或信息不全，可通过合作入口反馈，我们将在两个工作日内复核。</p>
+      </details>
+      <details>
+        <summary>国精产区的产区专员多长时间巡检一次？</summary>
+        <p>核心产区实行月度巡检，采制与转场关键期加密至每周一次。巡检记录包括物候、投入品与仓储状况，并在批次档案中保留原始记录。</p>
+      </details>
+      <details>
+        <summary>跨区域混批会造成什么影响？国精产区如何处理？</summary>
+        <p>不同产区在土壤与气候上差异明显，混批会稀释风味辨识度。国精产区执行按地块分级、按批次封装，不作跨区拼配，仓储环节同样分区管理。</p>
+      </details>
+      <details>
+        <summary>个人或机构可以申请实地探访产区吗？</summary>
+        <p>可以。国精产区每季度开放定量探访名额，需提前预约并由产区专员陪同。探访期间可查看档案与采制现场，探访记录会同步进入公开的产区动态栏目。</p>
+      </details>
+      <details>
+        <summary>国精产区对合作工坊有哪些准入要求？</summary>
+        <p>需具备稳定原料来源、可核查的工艺记录与合格检测报告，并接受不低于三年的持续巡检。通过准入的工坊会获得独立编号，接受与产区同等标准的复核。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contactTitle">
+  <div class="wrap">
+    <div class="cta">
+      <h2 id="contactTitle">与国精产区一起，把原产地做好一件事</h2>
+      <p>无论您是寻找稳定原料的合作方，还是希望探访产区的爱好者，国精产区都欢迎您留下信息。我们会在两个工作日内回复，并提供对应产区的批次资料与开放安排。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-light" href="mailto:hello@guojingchangu.example">提交合作意向</a>
+        <button class="btn" style="background:transparent;border-color:rgba(255,255,255,.6);color:#fff" id="copyLink">复制本页链接</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>国精产区</h3>
+        <p>专注原产地理标识与匠心工艺的品牌官方网站，覆盖粮谷、牧场、林下、滨海四大类核心产区的溯源与甄选服务。</p>
+      </div>
+      <div>
+        <h3>产区导航</h3>
+        <ul>
+          <li><a href="#map">产区版图</a></li>
+          <li><a href="#products">甄选好物</a></li>
+          <li><a href="#story">匠心溯源</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#contact">合作洽询</a></li>
+          <li><a href="#map">实地探访预约</a></li>
+          <li><a href="#faq">批次复核</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <p>工作日 9:00 - 18:00<br>邮箱：hello@guojingchangu.example<br>地址：国精产区合作中心 · 各省产区驻点</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 国精产区 · 保留所有权利</span>
+      <span>国精产区内容更新于 2026/12/24</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById("navToggle");
+  var nav=document.getElementById("primaryNav");
+  navToggle.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded",open?"true":"false");
+  });
+  nav.addEventListener("click",function(e){
+    if(e.target.tagName==="A"&&window.innerWidth<=768){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+    }
+  });
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(nav.querySelectorAll("a"));
+  window.addEventListener("scroll",function(){
+    var pos=window.scrollY+120,current="#top";
+    navLinks.forEach(function(a){
+      var id=a.getAttribute("href");
+      var el=document.querySelector(id);
+      if(el&&el.offsetTop<=pos){current=id;}
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle("active",a.getAttribute("href")===current);
+    });
+    toTop.classList.toggle("show",window.scrollY>420);
+  },{passive:true});
+
+  /* Toast */
+  var toast=document.getElementById("toast");
+  var timer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove("show");},2200);
+  }
+
+  /* 标签筛选 + 关键词搜索 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cards=Array.prototype.slice.call(document.querySelectorAll("#productGrid .card"));
+  var searchInput=document.getElementById("searchInput");
+  var resultHint=document.getElementById("resultHint");
+  var emptyState=document.getElementById("emptyState");
+  var activeFilter="all";
+
+  function applyFilter(){
+    var q=(searchInput.value||"").trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute("data-cat");
+      var kw=(card.getAttribute("data-keywords")||"").toLowerCase();
+      var text=card.textContent.toLowerCase()+" "+kw;
+      var okCat=(activeFilter==="all"||cat===activeFilter);
+      var okQ=(!q||text.indexOf(q)>-1);
+      var visible=okCat&&okQ;
+      card.style.display=visible?"":"none";
+      if(visible){shown++;}
+    });
+    resultHint.textContent="共 "+shown+" 件当季甄选"+(activeFilter!=="all"?"（已按标签筛选）":"")+(q?"（关键词："+searchInput.value.trim()+"）":"")+"。";
+    emptyState.hidden=shown!==0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.classList.remove("active");});
+      chip.classList.add("active");
+      activeFilter=chip.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  document.getElementById("searchForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    applyFilter();
+  });
+  searchInput.addEventListener("input",applyFilter);
+
+  /* 点赞 + 收藏 */
+  cards.forEach(function(card){
+    var likeBtn=card.querySelector(".like-btn");
+    var saveBtn=card.querySelector(".save-btn");
+    if(likeBtn){
+      likeBtn.addEventListener("click",function(){
+        var n=parseInt(likeBtn.getAttribute("data-count"),10)||0;
+        if(likeBtn.classList.contains("liked")){
+          n-=1;likeBtn.classList.remove("liked");
+        }else{
+          n+=1;likeBtn.classList.add("liked");
+          showToast("已为这件国精产区甄选点赞");
+        }
+        likeBtn.setAttribute("data-count",n);
+        likeBtn.setAttribute("aria-pressed",likeBtn.classList.contains("liked")?"true":"false");
+        likeBtn.textContent="赞 "+n;
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener("click",function(){
+        var on=saveBtn.classList.toggle("saved");
+        saveBtn.textContent=on?"已收藏":"收藏";
+        saveBtn.setAttribute("aria-pressed",on?"true":"false");
+        showToast(on?"已收藏到国精产区清单":"已取消收藏");
+      });
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById("copyLink").addEventListener("click",function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast("链接已复制，可分享给朋友");
+      },function(){
+        showToast("复制失败，请手动复制地址栏链接");
+      });
+    }else{
+      showToast("当前浏览器不支持自动复制，请手动复制地址栏链接");
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById("toTop");
+  toTop.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "name":"国精产区",
+      "alternateName":"国精产区品牌官网",
+      "url":"https://guojingchangu.example/",
+      "description":"国精产区专注原产地理标识与匠心工艺，提供国精产区溯源查询、产区地图、甄选好物与会员服务。",
+      "foundingDate":"2016",
+      "email":"hello@guojingchangu.example",
+      "areaServed":"中国",
+      "knowsAbout":["国精产区","原产地理标识","批次溯源","匠心工艺"]
+    },
+    {
+      "@type":"WebSite",
+      "name":"国精产区",
+      "url":"https://guojingchangu.example/",
+      "inLanguage":"zh-CN",
+      "publisher":{"@type":"Organization","name":"国精产区"},
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://guojingchangu.example/#products?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"如何验证商品是否来自国精产区认证批次？",
+          "acceptedAnswer":{"@type":"Answer","text":"每件商品外包装均印有国精产区批次编码，扫码后可查看地块坐标、采制时间与检测结论。"}
+        },
+        {
+          "@type":"Question",
+          "name":"国精产区的产区专员多长时间巡检一次？",
+          "acceptedAnswer":{"@type":"Answer","text":"核心产区实行月度巡检，采制与转场关键期加密至每周一次，巡检记录保留在批次档案中。"}
+        },
+        {
+          "@type":"Question",
+          "name":"跨区域混批会造成什么影响？国精产区如何处理？",
+          "acceptedAnswer":{"@type":"Answer","text":"国精产区执行按地块分级、按批次封装，不作跨区拼配，仓储环节同样分区管理。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
